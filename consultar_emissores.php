@@ -207,11 +207,11 @@ function carregarGrupos($host, $porta, $banco, $usuario, $senha)
         return array($grupos, 'Não foi possível conectar na base central de servidores.');
     }
 
-    $sql = 'select grupo from servidores where ativo = "S" and ifnull(trim(grupo), "") <> "" group by grupo order by grupo';
+    $sql = 'select grupo from servidores2 where ativo = "S" and ifnull(trim(grupo), "") <> "" group by grupo order by grupo';
     $resultado = $conn->query($sql);
 
     if ($resultado === false) {
-        $mensagemErro = 'Erro ao carregar grupos da tabela servidores - ' . $conn->error;
+        $mensagemErro = 'Erro ao carregar grupos da tabela servidores2 - ' . $conn->error;
         $conn->close();
         return array($grupos, $mensagemErro);
     }
@@ -240,14 +240,14 @@ function carregarServidoresPorGrupo($host, $porta, $banco, $usuario, $senha, $gr
     }
 
     $sql = 'select nome, grupo, endereco, porta, `database`, endereco_seq, porta_seq '
-         . 'from servidores '
+         . 'from servidores2 '
          . 'where grupo = ? '
          . 'and ativo = "S" '
          . 'order by nome, `database`, endereco, porta';
 
     $stmt = $conn->prepare($sql);
     if (!$stmt) {
-        $mensagemErro = 'Erro ao preparar leitura da tabela servidores - ' . $conn->error;
+        $mensagemErro = 'Erro ao preparar leitura da tabela servidores2 - ' . $conn->error;
         $conn->close();
         return array($servidores, $mensagemErro);
     }
@@ -256,7 +256,7 @@ function carregarServidoresPorGrupo($host, $porta, $banco, $usuario, $senha, $gr
     $stmt->bind_param('s', $grupoParam);
 
     if (!$stmt->execute()) {
-        $mensagemErro = 'Erro ao executar leitura da tabela servidores - ' . $stmt->error;
+        $mensagemErro = 'Erro ao executar leitura da tabela servidores2 - ' . $stmt->error;
         $stmt->close();
         $conn->close();
         return array($servidores, $mensagemErro);
@@ -654,7 +654,7 @@ if ($origemFiltroInicial !== '') {
                 <p>Mesma lógica da consulta anterior, agora lendo os servidores diretamente da tabela mysql central e filtrando antes pelo grupo.</p>
             </div>
             <div class="tag-row">
-                <span class="chip"><span>Origem</span> <strong>mysql / servidores</strong></span>
+                <span class="chip"><span>Origem</span> <strong>mysql / servidores2</strong></span>
                 <span class="chip"><span>Grupo</span> <strong id="tagGrupoSelecionado"><?php echo h($grupoSelecionado !== '' ? $grupoSelecionado : '---'); ?></strong></span>
                 <span class="chip"><span>Grupos</span> <strong id="tagTotalGrupos"><?php echo (int)$totalGrupos; ?></strong></span>
                 <span class="chip live"><span>Registros</span> <strong id="tagTotalResultados">0</strong></span>
@@ -683,7 +683,7 @@ if ($origemFiltroInicial !== '') {
                 <div class="panel metric">
                     <div class="label">Base central</div>
                     <div class="value" style="font-size: 20px;">10.8.5.47</div>
-                    <div class="hint">mysoft / tabela servidores</div>
+                    <div class="hint">mysoft / tabela servidores2</div>
                 </div>
                 <div class="panel metric ok">
                     <div class="label">Registros</div>
