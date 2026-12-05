@@ -30,7 +30,7 @@ if ((isset($_GET['ajax_grupos']) && (string)$_GET['ajax_grupos'] === '1') ||
     });
 }
 
-$hostMysqlCentral = '10.8.5.47';
+$hostMysqlCentral = '127.0.0.1';
 $portaMysqlCentral = 3306;
 $bancoMysqlCentral = 'mysoft';
 $usuarioMysql = 'mysoftweb';

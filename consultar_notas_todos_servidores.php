@@ -78,7 +78,7 @@ set_time_limit(0);
 ini_set('max_execution_time', '0');
 ignore_user_abort(true);
 
-const SERVIDORES_TABELA_HOST = '10.8.5.47';
+const SERVIDORES_TABELA_HOST = '127.0.0.1';
 const SERVIDORES_TABELA_PORTA = 3306;
 const SERVIDORES_TABELA_USUARIO = 'mysoftweb';
 const SERVIDORES_TABELA_SENHA = 'g3108f88';
